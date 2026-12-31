@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Content - Hiền — Hệ thống Sản xuất Nội dung Đa kênh</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">H</div>
+        <div>
+          <div class="brand-title">Content - Hiền</div>
+          <div class="brand-sub">Content Production OS</div>
+        </div>
+      </div>
+
+      <div class="lan-box" id="lanBox">
+        <div class="lan-label">
+          <span class="dot-live"></span>
+          <span>Link mở trên máy sếp (LAN)</span>
+        </div>
+        <div class="lan-url-row">
+          <code id="lanUrlText">Đang tải...</code>
+          <button class="btn-icon" id="copyLanBtn" title="Sao chép link LAN">📋</button>
+        </div>
+      </div>
+
+      <nav class="nav-section">
+        <div class="nav-title">Điều hướng chính</div>
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">📊</span><span>Tổng quan hệ thống</span>
+        </button>
+        <button class="nav-item" data-view="ai-studio">
+          <span class="nav-icon">🤖</span><span>AI Viết Kịch Bản</span>
+        </button>
+        <button class="nav-item" data-view="research">
+          <span class="nav-icon">🔎</span><span>Trung tâm Research</span>
+        </button>
+        <button class="nav-item" data-view="all-pipeline">
+          <span class="nav-icon">🗂️</span><span>Tất cả luồng việc</span>
+        </button>
+        <button class="nav-item" data-view="dedup">
+          <span class="nav-icon">🛡️</span><span>Radar chống trùng lặp</span>
+        </button>
+        <button class="nav-item" data-view="books">
+          <span class="nav-icon">📚</span><span>Kho sách Alpha Books</span>
+        </button>
+      </nav>
+
+      <nav class="nav-section channels-nav">
+        <div class="nav-title-row">
+          <span class="nav-title">Kênh sản xuất (<span id="channelCount">0</span>)</span>
+          <button class="btn-mini-add" id="openAddChannelBtn">+ Thêm kênh</button>
+        </div>
+        <div id="channelNavList" class="channel-nav-list"></div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="footer-note">Đồng bộ 2 chiều với dự án Antigravity:<br/><code>E:\Antigravity\Content-Hub</code></div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 id="pageTitle">Tổng quan hệ thống sản xuất</h1>
+          <span class="date-badge" id="todayBadge">—</span>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-secondary" id="refreshBtn">🔄 Làm mới dữ liệu</button>
+          <button class="btn btn-primary" id="quickCreateTopBtn">+ Thêm thẻ kế hoạch</button>
+        </div>
+      </header>
+
+      <div class="content-scroll" id="mainContent">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </main>
+  </div>
+
+  <!-- Slide-over Drawer for Content Item Detail -->
+  <div class="drawer-backdrop hidden" id="drawerBackdrop"></div>
+  <aside class="drawer hidden" id="itemDrawer">
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-channel-pill" id="drawerChannelBadge">Kênh</div>
+        <h2 id="drawerTitle">Chi tiết kịch bản</h2>
+      </div>
+      <div class="drawer-header-actions">
+        <button class="btn btn-danger-ghost" id="deleteItemBtn">Xóa bài</button>
+        <button class="btn-icon-lg" id="closeDrawerBtn">✕</button>
+      </div>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-footer">
+      <button class="btn btn-secondary" id="closeDrawerBtn2">Đóng</button>
+      <button class="btn btn-primary" id="saveItemBtn">💾 Lưu thay đổi</button>
+    </div>
+  </aside>
+
+  <!-- Modal: Quick Create Content Item -->
+  <div class="modal-backdrop hidden" id="createModalBackdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>⚡ Tạo luồng kịch bản mới (1 lệnh → trọn quy trình)</h3>
+        <button class="btn-icon-lg" id="closeCreateModalBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Chọn kênh sản xuất *</label>
+            <select id="newItemChannel"></select>
+          </div>
+          <div class="form-group">
+            <label>Chọn Format nội dung</label>
+            <select id="newItemFormat"></select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Tên sách (nếu làm từ sách Alpha Books)</label>
+          <input type="text" id="newItemBook" placeholder="VD: Đừng bao giờ chia đôi lợi ích, Tâm lý học về tiền..." />
+        </div>
+        <div class="form-group">
+          <label>Chủ đề / Nhân vật / Ý tưởng chính *</label>
+          <input type="text" id="newItemTitle" placeholder="VD: Di chúc Warren Buffett, Nhân viên đòi tăng lương..." />
+        </div>
+        <div class="form-group">
+          <label>Góc khai thác mong muốn (tùy chọn)</label>
+          <input type="text" id="newItemAngle" placeholder="VD: Nghịch lý hậu trường, Tình huống công sở 2 nhân vật..." />
+        </div>
+        <div id="liveDedupBox" class="dedup-live-box hidden"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancelCreateModalBtn">Hủy</button>
+        <button class="btn btn-primary" id="submitCreateItemBtn">🚀 Tạo thẻ & Sinh lệnh Antigravity</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add Channel -->
+  <div class="modal-backdrop hidden" id="addChannelModalBackdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>➕ Thêm kênh sản xuất mới</h3>
+        <button class="btn-icon-lg" id="closeAddChannelModalBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Tên kênh *</label>
+            <input type="text" id="addChName" placeholder="VD: Alpha Books Reels" />
+          </div>
+          <div class="form-group">
+            <label>Handle / ID kênh</label>
+            <input type="text" id="addChHandle" placeholder="VD: @alphabooks_fb" />
+          </div>
+        </div>
+        <div class="form-grid-3">
+          <div class="form-group">
+            <label>Nền tảng</label>
+            <select id="addChPlatform">
+              <option value="TikTok">TikTok</option>
+              <option value="Facebook">Facebook Reels / Page</option>
+              <option value="YouTube Shorts">YouTube Shorts</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Lệnh tắt nhanh</label>
+            <input type="text" id="addChCmd" placeholder="VD: /fb-alpha" />
+          </div>
+          <div class="form-group">
+            <label>Màu nhận diện</label>
+            <input type="color" id="addChColor" value="#2563eb" />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Chỉ tiêu tối thiểu / ngày</label>
+            <input type="number" id="addChMin" value="1" min="0" max="10" />
+          </div>
+          <div class="form-group">
+            <label>Chỉ tiêu tối đa / ngày</label>
+            <input type="number" id="addChMax" value="2" min="1" max="20" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Trạng thái Format ban đầu</label>
+          <select id="addChStatus">
+            <option value="pending_format">Chưa thiết lập Format (sẽ cài sau)</option>
+            <option value="ready">Sẵn sàng sản xuất ngay</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Định vị / Giọng văn sơ bộ (tùy chọn)</label>
+          <textarea id="addChPositioning" rows="2" placeholder="VD: Chia sẻ mẹo đọc sách nhanh cho dân văn phòng..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancelAddChannelModalBtn">Hủy</button>
+        <button class="btn btn-primary" id="submitAddChannelBtn">💾 Lưu kênh mới</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

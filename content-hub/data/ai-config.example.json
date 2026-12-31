@@ -1,0 +1,7 @@
+﻿{
+  "provider": "gemini",
+  "apiKey": "",
+  "openaiKey": "",
+  "model": "gemini-3.5-flash",
+  "openaiModel": "gpt-4o-mini"
+}

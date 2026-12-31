@@ -1,0 +1,22 @@
+# Secrets & API Keys (TUYỆT ĐỐI KHÔNG ĐẨY LÊN GITHUB)
+**/ai-config.json
+ai-config.json
+.env
+.env.*
+*.key
+*.pem
+
+# Dependencies & Build/Cache
+node_modules/
+**/node_modules/
+*.log
+npm-debug.log*
+*.exe
+
+# Backups & OS junk
+backups/
+**/backups/
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*.docx

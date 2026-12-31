@@ -1,0 +1,12 @@
+{
+  "name": "content-hien",
+  "displayName": "Content - Hiền",
+  "version": "1.0.0",
+  "description": "Hệ thống sản xuất nội dung đa kênh (TikTok, Facebook, YouTube Shorts): quản lý quy trình 6 bước, tách biệt DNA từng kênh, radar chống trùng lặp chéo, kho 3.747 sách Alpha Books, Research tin nóng và AI viết kịch bản trực tiếp.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Mở bảng điều khiển Content - Hiền",
+    "Thêm kịch bản 20 trang sách (tự chọn sách chưa trùng)",
+    "Thêm kịch bản Chuyện Phía Sau (săn trend & ghép sách)"
+  ]
+}
